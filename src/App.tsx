@@ -140,7 +140,7 @@ export default function App(){
    {step===4&&<section className="step-panel"><Section number="05" title="Review your application." copy="Check the information below before sending it to the Reevizit team."/>
     <div className="review-card">
      <ReviewRow label="PROFESSIONAL" onEdit={()=>setStep(0)}><strong>{form.name}</strong><p>{form.title} · {form.location}</p><p>{form.email}{form.phone?' · '+form.phone:''}</p><p>{form.experience||'Experience not specified'}{form.website?' · '+form.website:''}</p></ReviewRow>
-     <ReviewRow label="SELECTED SERVICES" onEdit={()=>setStep(1)}>{selected.map(s=>{const d={...emptyDetail,...form.details[s.id]};return <div className="review-service" key={s.id}><strong>{s.name}</strong><p>{d.currency} {d.price} · {d.model} · {d.turnaround}</p><small>{d.deliverables}</small></div>)}</ReviewRow>
+     <ReviewRow label="SELECTED SERVICES" onEdit={()=>setStep(1)}>{selected.map(s=>{const d={...emptyDetail,...form.details[s.id]};return <div className="review-service" key={s.id}><strong>{s.name}</strong><p>{d.currency} {d.price} · {d.model} · {d.turnaround}</p><small>{d.deliverables}</small></div>})}</ReviewRow>
      <ReviewRow label="AVAILABILITY & CAPACITY" onEdit={()=>setStep(3)}><strong>{form.availability}</strong><p>{form.capacity}{form.timezone?' · '+form.timezone:''}</p><p>{form.engagement}</p></ReviewRow>
      <ReviewRow label="ATTACHMENTS" onEdit={()=>setStep(3)}><p>{form.files.length?form.files.map(f=>f.name).join(', '):'No files attached'}</p></ReviewRow>
     </div>
