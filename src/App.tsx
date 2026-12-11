@@ -42,7 +42,7 @@ const capacityOptions=['One project at a time','2–3 concurrent projects','4–
 const engagementOptions=['Fixed-scope projects','Hourly / daily engagements','Ongoing retainers','Open to any suitable engagement'];
 const cleanUrl=(value:string)=>value.trim() ? (/^https?:\/\//i.test(value.trim())?value.trim():'https://'+value.trim()) : '';
 export default function App(){
- const [form,setForm]=useState<FormState>(initial),[step,setStep]=useState(0),[busy,setBusy]=useState(false),[uploading,setUploading]=useState(false),[done,setDone]=useState(false),[error,setError]=useState('');
+ const [form,setForm]=useState<FormState>(initial),[step,setStep]=useState(0),[busy,setBusy]=useState(false),[uploading,setUploading]=useState(false),[uploadProgress,setUploadProgress]=useState(0),[done,setDone]=useState(false),[error,setError]=useState('');
  const selected=useMemo(()=>services.filter(s=>form.services.includes(s.id)),[form.services]);
  const set=<K extends keyof FormState>(key:K,value:FormState[K])=>setForm(p=>({...p,[key]:value}));
  const setDetail=(id:string,key:keyof Detail,value:string)=>setForm(p=>({...p,details:{...p.details,[id]:{...emptyDetail,...p.details[id],[key]:value}}}));
@@ -64,14 +64,17 @@ export default function App(){
   setUploading(true);setError('');
   try{
    const applicationId=crypto.randomUUID();
+   const progressByFile:Record<string,number>={};
+   const totalBytes=files.reduce((sum,file)=>sum+file.size,0);
    const uploaded=await Promise.all(files.map(async file=>{
     const pathname='applications/'+applicationId+'/'+file.name.replace(/[^a-zA-Z0-9._-]/g,'-');
-    const result=await upload(pathname,file,{access:'private',handleUploadUrl:'/api/upload'});
+    const result=await upload(pathname,file,{access:'private',handleUploadUrl:'/api/upload',multipart:file.size>5*1024*1024,abortSignal:AbortSignal.timeout(120000),onUploadProgress:event=>{progressByFile[file.name]=event.percentage;const completed=files.reduce((sum,item)=>sum+item.size*(progressByFile[item.name]||0)/100,0);setUploadProgress(Math.min(99,Math.round(completed/totalBytes*100)));}});
+    progressByFile[file.name]=100;
     return {pathname:result.pathname,name:file.name,size:file.size,type:file.type};
    }));
-   set('files',[...form.files,...uploaded]);
+   set('files',[...form.files,...uploaded]);setUploadProgress(100);
   }catch(e){setError(e instanceof Error?e.message:'One or more files could not be uploaded.');}
-  finally{setUploading(false);}
+  finally{setUploading(false);setTimeout(()=>setUploadProgress(0),1200);}
  };
  const submit=async()=>{
   const message=validation();if(message){setError(message);setStep(0);return;}
@@ -133,8 +136,8 @@ export default function App(){
      <Field label="Preferred engagement"><select value={form.engagement} onChange={e=>set('engagement',e.target.value)}><option value="">Select preference</option>{engagementOptions.map(x=><option key={x}>{x}</option>)}</select></Field>
     </div>
     <div className="field-block"><label>Anything else we should know?</label><textarea rows={4} value={form.notes} onChange={e=>set('notes',e.target.value)} placeholder="Certifications, tools, languages, specialist experience, working preferences or context you’d like us to consider."/></div>
-    <div className="upload-panel"><div><div className="eyebrow">PORTFOLIO ATTACHMENTS</div><h4>Show us the work.</h4><p>Attach selected samples, case studies or a portfolio PDF. Up to five files, 20 MB each. PDF, JPG, PNG, WEBP and ZIP.</p></div><label className="upload-button">{uploading?'Uploading…':'＋ Add files'}<input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.zip" onChange={e=>{void addFiles(e.target.files);e.currentTarget.value='';}} disabled={uploading||form.files.length>=5}/></label>
-     {form.files.length>0&&<div className="file-list">{form.files.map(file=><div key={file.pathname}><span>{file.name}</span><button type="button" onClick={()=>set('files',form.files.filter(f=>f.pathname!==file.pathname))}>Remove</button></div>)}</div>}
+    <div className="upload-panel"><div><div className="eyebrow">PORTFOLIO ATTACHMENTS</div><h4>Show us the work.</h4><p>Attach selected samples, case studies or a portfolio PDF. Up to five files, 20 MB each. PDF, JPG, PNG, WEBP and ZIP.</p></div><label className="upload-button">{uploading?'Uploading '+uploadProgress+'%…':'＋ Add files'}<input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.zip" onChange={e=>{void addFiles(e.target.files);e.currentTarget.value='';}} disabled={uploading||form.files.length>=5}/></label>
+     {uploading&&<div className="upload-progress" role="status"><div style={{width:uploadProgress+'%'}}/></div>}{form.files.length>0&&<div className="file-list">{form.files.map(file=><div key={file.pathname}><span>{file.name}</span><button type="button" onClick={()=>set('files',form.files.filter(f=>f.pathname!==file.pathname))}>Remove</button></div>)}</div>}
     </div>
    </section>}
    {step===4&&<section className="step-panel"><Section number="05" title="Review your application." copy="Check the information below before sending it to the Reevizit team."/>
