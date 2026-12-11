@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Plus, Trash2, UploadCloud, FileText } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { upload } from '@vercel/blob/client';
 
 type Service = { id:string; name:string; group:string; description:string };
@@ -91,7 +91,6 @@ export default function App(){
   <main className="form-wrap">
    <div className="form-heading"><div><div className="eyebrow">NETWORK APPLICATION</div><h2>Let’s get to know your work.</h2></div><div className="step-count">0{step+1} <span>/ 05</span></div></div>
    <nav className="progress" aria-label="Application progress">{steps.map((name,i)=><button key={name} className={i===step?'active':i<step?'done':''} onClick={()=>{if(i<step){setStep(i);setError('');}}}><span>{String(i+1).padStart(2,'0')}</span>{name}</button>)}</nav>
-   {error&&<div className="error" role="alert">{error}</div>}
    {step===0&&<section className="step-panel"><Section number="01" title="Professional profile" copy="Start with the essentials. We want to know who you are and where to see your work."/>
     <div className="fields two">
      <Field label="Full name *"><input value={form.name} onChange={e=>set('name',e.target.value)} placeholder="Your full name" autoComplete="name"/></Field>
