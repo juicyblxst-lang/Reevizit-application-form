@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { get } from "@vercel/blob";
-export default async function handler(request:Request) {
+export async function GET(request:Request) {
  if(request.method!=="GET") return new Response("Method not allowed",{status:405});
  try {
   const token=new URL(request.url).searchParams.get("token")||"";
