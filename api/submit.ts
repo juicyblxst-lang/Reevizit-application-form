@@ -23,7 +23,7 @@ export async function POST(request:Request){
   const profile=fields.map(([k,v])=>'<p><b>'+esc(k)+':</b> '+esc(v)+'</p>').join("");
   const attachments=fileLinks.length?'<h3>Portfolio attachments</h3>'+fileLinks.map((f:any)=>'<p><a href="'+f.url+'">'+f.name+'</a></p>').join(""):'<p>No attachments.</p>';
   const emailHtml='<div style="font-family:Arial,sans-serif;color:#171815;max-width:760px;margin:auto"><h1>New Reevizit professional application</h1><p>Submitted '+esc(data.submittedAt||new Date().toISOString())+'</p><h2>Professional profile</h2>'+profile+'<h2>Selected services & terms</h2>'+serviceRows+attachments+'</div>';
-  const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+apiKey,"Content-Type":"application/json"},body:JSON.stringify({from,to:[recipient],reply_to:data.email,subject:"Professional application — "+data.name,html:emailHtml})});
+  const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{"Authorization":"Bearer "+apiKey,"Content-Type":"application/json"},body:JSON.stringify({from,to:[recipient],reply_to:data.email,subject:"Professional application — "+data.name,html:emailHtml}),signal:AbortSignal.timeout(15000)});
   const result=await response.json().catch(()=>({}));
   if(!response.ok) return Response.json({error:result.message||"Email delivery failed. Please try again."},{status:502});
   return Response.json({ok:true,id:result.id||randomUUID()});
