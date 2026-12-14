@@ -1,5 +1,5 @@
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
-export default async function handler(request: Request) {
+export async function POST(request: Request) {
  if(request.method!=="POST") return new Response("Method not allowed",{status:405});
  try {
   const body=(await request.json()) as HandleUploadBody;
