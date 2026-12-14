@@ -5,7 +5,7 @@ const signedFile=(pathname:string,base:string,secret:string,filename:string)=>{
  const sig=createHmac("sha256",secret).update(payload).digest("base64url");
  return base+"/api/file?token="+payload+"."+sig;
 };
-export default async function handler(request:Request){
+export async function POST(request:Request){
  if(request.method!=="POST") return new Response("Method not allowed",{status:405});
  try{
   const data=await request.json() as any;
