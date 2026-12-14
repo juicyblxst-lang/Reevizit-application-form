@@ -80,7 +80,7 @@ export default function App(){
   const message=validation();if(message){setError(message);setStep(0);return;}
   setBusy(true);setError('');
   try{
-   const response=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...form,website:cleanUrl(form.website),linkedin:cleanUrl(form.linkedin),submittedAt:new Date().toISOString()})});
+   const response=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...form,website:cleanUrl(form.website),linkedin:cleanUrl(form.linkedin),submittedAt:new Date().toISOString()}),signal:AbortSignal.timeout(30000)});
    const data=await response.json().catch(()=>({}));
    if(!response.ok)throw new Error(data.error||'We could not submit your application. Please try again.');
    setDone(true);window.scrollTo({top:0,behavior:'smooth'});
@@ -136,7 +136,7 @@ export default function App(){
      <Field label="Preferred engagement"><select value={form.engagement} onChange={e=>set('engagement',e.target.value)}><option value="">Select preference</option>{engagementOptions.map(x=><option key={x}>{x}</option>)}</select></Field>
     </div>
     <div className="field-block"><label>Anything else we should know?</label><textarea rows={4} value={form.notes} onChange={e=>set('notes',e.target.value)} placeholder="Certifications, tools, languages, specialist experience, working preferences or context you’d like us to consider."/></div>
-    <div className="upload-panel"><div><div className="eyebrow">PORTFOLIO ATTACHMENTS</div><h4>Show us the work.</h4><p>Attach selected samples, case studies or a portfolio PDF. Up to five files, 20 MB each. PDF, JPG, PNG, WEBP and ZIP.</p></div><label className="upload-button">{uploading?'Uploading '+uploadProgress+'%…':'＋ Add files'}<input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.zip" onChange={e=>{void addFiles(e.target.files);e.currentTarget.value='';}} disabled={uploading||form.files.length>=5}/></label>
+    <div className="upload-panel"><div><div className="eyebrow">PORTFOLIO ATTACHMENTS</div><h4>Show us the work.</h4><p>Attach selected samples, case studies or a portfolio PDF. Up to five files, 20 MB each. PDF, JPG, PNG, WEBP and ZIP.</p></div><label className="upload-button">{uploading?(uploadProgress===0?'Connecting to secure storage…':'Uploading '+uploadProgress+'%…'):'＋ Add files'}<input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.zip" onChange={e=>{void addFiles(e.target.files);e.currentTarget.value='';}} disabled={uploading||form.files.length>=5}/></label>
      {uploading&&<div className="upload-progress" role="status"><div style={{width:uploadProgress+'%'}}/></div>}{form.files.length>0&&<div className="file-list">{form.files.map(file=><div key={file.pathname}><span>{file.name}</span><button type="button" onClick={()=>set('files',form.files.filter(f=>f.pathname!==file.pathname))}>Remove</button></div>)}</div>}
     </div>
    </section>}
