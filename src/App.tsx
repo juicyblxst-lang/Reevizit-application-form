@@ -87,7 +87,7 @@ export default function App(){
   }catch(e){setError(e instanceof Error?e.message:'Submission failed. Please try again.');}
   finally{setBusy(false);}
  };
- if(done)return <main className="success"><Brand/><div className="success-card"><div className="eyebrow">APPLICATION RECEIVED</div><h1>Good work deserves<br/>good opportunities.</h1><p>Thank you for taking the time to introduce your work to Reevizit. Your application has been received. We’ll review your experience, service scope and pricing, and reach out if there’s a strong fit.</p><span className="success-line">RE: PROFESSIONAL NETWORK</span></div><footer className="success-footer"><Brand/></footer></main>;
+ if(done)return <main className="success"><Brand/><div className="success-card"><div className="eyebrow">APPLICATION RECEIVED</div><h1>Good work deserves<br/>good opportunities.</h1><p>Thank you for taking the time to introduce your work to Reevizit. Your application has been received. We’ll review your experience, service scope and pricing, and reach out if there’s a strong fit.</p></div><footer className="success-footer"><Brand/></footer></main>;
  return <div className="app-shell">
   <header className="topbar"><Brand/></header>
   <section className="intro"><div className="intro-copy"><h1>GOOD WORK DESERVES<br/><em>GOOD OPPORTUNITIES.</em></h1><p>Tell us what you do, how you work, and where you do your best work. We’re interested in people who care about the details.</p></div></section>
