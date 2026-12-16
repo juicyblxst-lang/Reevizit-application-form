@@ -96,3 +96,12 @@
  .journey-content{padding:43px 0 52px}.journey-section-head{align-items:end}.journey-section-head h2{font-size:25px}.journey-stage{grid-template-columns:39px 1fr;gap:10px}.journey-marker{width:39px;height:39px}.journey-marker svg{width:17px;height:17px}.journey-timeline:before{left:19px;top:20px;bottom:35px}.journey-stage-card{padding:15px 13px}.journey-stage-top{font-size:7px;letter-spacing:.1em}.journey-stage-main{gap:10px}.journey-stage-icon{width:33px;height:33px;border-radius:9px}.journey-stage-icon svg{width:18px;height:18px}.journey-stage-main h3{font-size:15px}.journey-stage-main p{font-size:10px}.journey-destination-tag{margin-left:43px;font-size:7px}.journey-bottom-card,.journey-footer-actions{margin-left:49px}.journey-bottom-card{padding:15px 13px;gap:10px}.journey-footer{font-size:7px}.journey-footer .brand img{width:100px}
 }
 @media(max-width:380px){.journey-page{padding:0 16px}.journey-back{font-size:9px}.journey-stage-top{font-size:6.5px}.journey-stage-card{padding:13px 10px}.journey-bottom-card,.journey-footer-actions{margin-left:45px}}
+
+/* Pre-application journey preview entry point */
+.journey-preview-link{margin-top:22px;padding:0;border:0;background:transparent;display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-size:11px;font-weight:800;cursor:pointer;transition:color .2s}
+.journey-preview-link>span{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;background:#fff0df;color:#a9651e;font-size:8px;letter-spacing:.1em}
+.journey-preview-link:hover{color:#b66c20}
+.journey-preview-link>svg{transition:transform .2s}
+.journey-preview-link:hover>svg{transform:translateX(4px)}
+.journey-progress-track span{transition:width .25s ease}
+@media(max-width:760px){.journey-preview-link{font-size:10px;gap:7px;flex-wrap:wrap;margin-top:18px}}
