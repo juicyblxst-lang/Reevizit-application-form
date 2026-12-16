@@ -42,7 +42,7 @@ const capacityOptions=['One project at a time','2–3 concurrent projects','4–
 const engagementOptions=['Fixed-scope projects','Hourly / daily engagements','Ongoing retainers','Open to any suitable engagement'];
 const cleanUrl=(value:string)=>value.trim() ? (/^https?:\/\//i.test(value.trim())?value.trim():'https://'+value.trim()) : '';
 export default function App(){
- const [form,setForm]=useState<FormState>(initial),[step,setStep]=useState(0),[busy,setBusy]=useState(false),[uploading,setUploading]=useState(false),[uploadProgress,setUploadProgress]=useState(0),[done,setDone]=useState(false),[showJourney,setShowJourney]=useState(false),[error,setError]=useState('');
+ const [form,setForm]=useState<FormState>(initial),[step,setStep]=useState(0),[busy,setBusy]=useState(false),[uploading,setUploading]=useState(false),[uploadProgress,setUploadProgress]=useState(0),[done,setDone]=useState(false),[showJourney,setShowJourney]=useState(()=>window.location.pathname==='/professional-journey'),[error,setError]=useState('');
  const selected=useMemo(()=>services.filter(s=>form.services.includes(s.id)),[form.services]);
  const set=<K extends keyof FormState>(key:K,value:FormState[K])=>setForm(p=>({...p,[key]:value}));
  const setDetail=(id:string,key:keyof Detail,value:string)=>setForm(p=>({...p,details:{...p.details,[id]:{...emptyDetail,...p.details[id],[key]:value}}}));
@@ -87,8 +87,8 @@ export default function App(){
   }catch(e){setError(e instanceof Error?e.message:'Submission failed. Please try again.');}
   finally{setBusy(false);}
  };
- if(done)return showJourney ? <main className="journey-page">
-  <header className="journey-header"><Brand/><button className="journey-back" onClick={()=>setShowJourney(false)}><ArrowLeft size={15}/> Back to confirmation</button></header>
+ if(done||showJourney)return showJourney ? <main className="journey-page">
+  <header className="journey-header"><Brand/><button className="journey-back" onClick={()=>{window.location.href="/";}}><ArrowLeft size={15}/> Back to confirmation</button></header>
   <section className="journey-hero">
    <div className="journey-hero-copy"><div className="eyebrow">YOUR REEVIZIT JOURNEY</div><h1>From application<br/><em>to opportunity.</em></h1><p>Here’s what happens after you apply. A clear process, thoughtful review, and a proper welcome if there’s a fit.</p><div className="journey-note"><span className="journey-note-icon"><Clock3 size={16}/></span><span><strong>What to expect</strong><small>We’ll contact you by email as your application progresses. Not every application moves through every stage.</small></span></div></div>
    <div className="journey-art" aria-hidden="true"><div className="journey-orbit orbit-a"></div><div className="journey-orbit orbit-b"></div><div className="journey-orbit orbit-c"></div><div className="journey-art-core"><Sparkles size={35}/><span>RV</span></div><div className="journey-float float-one"><Check size={14}/></div><div className="journey-float float-two"><ArrowRight size={16}/></div><div className="journey-art-caption">GOOD WORK<br/>MOVES FORWARD.</div></div>
